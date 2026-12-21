@@ -1,0 +1,28 @@
+{
+  "suite_name": "source_to_silver_15_case_recon",
+  "tables": [
+    {
+      "platform": "CoreLendingA",
+      "source_table": "src_lending_a.loan_accounts",
+      "target_table": "silver_ods.loan_accounts",
+      "primary_keys": ["account_id"],
+      "watermark_col": "updated_at",
+      "active_flag_col": "is_active",
+      "mandatory_cols": ["account_id", "customer_id", "status_code", "updated_at"],
+      "monetary_cols": ["disbursed_amt", "outstanding_amt"],
+      "string_trim_cols": ["branch_code"],
+      "expected_schema": {
+        "account_id": "str",
+        "customer_id": "str",
+        "branch_code": "str",
+        "status_code": "str",
+        "disbursed_amt": "decimal",
+        "outstanding_amt": "decimal",
+        "is_active": "int",
+        "updated_at": "str"
+      },
+      "watermark_cutoff": "2026-12-01T18:00:00",
+      "tolerance": "0.00"
+    }
+  ]
+}
