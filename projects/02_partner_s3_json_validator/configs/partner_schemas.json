@@ -1,0 +1,26 @@
+{
+  "mandatory_fields": [
+    "application_id",
+    "partner_code",
+    "applicant.full_name",
+    "applicant.annual_income",
+    "applicant.credit_score"
+  ],
+  "field_types": {
+    "application_id": "str",
+    "partner_code": "str",
+    "applicant.annual_income": "number",
+    "applicant.credit_score": "int"
+  },
+  "min_credit_score": 650,
+  "min_annual_income": 120000,
+  "analytics_views": [
+    "vw_application_header",
+    "vw_applicant_profile",
+    "vw_co_applicant",
+    "vw_employment_details",
+    "vw_kyc_documents",
+    "vw_bank_statement_summary",
+    "vw_credit_bureau_snapshot"
+  ]
+}
