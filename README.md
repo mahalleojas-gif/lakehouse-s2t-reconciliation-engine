@@ -1,5 +1,9 @@
 # Lakehouse S2T & Medallion Quality Engine
 
+[![CI - Lakehouse QA Suites](https://github.com/mahalleojas-gif/lakehouse-s2t-reconciliation-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/mahalleojas-gif/lakehouse-s2t-reconciliation-engine/actions/workflows/ci.yml)
+![Synthetic Data](https://img.shields.io/badge/data-100%25%20synthetic-0d9488)
+![Python](https://img.shields.io/badge/python-3.11%2B-3b6cf0)
+
 **Pillar 1 — Lakehouse Quality Engineering** | Three modular, metadata-driven QA suites covering the full Databricks Medallion pipeline (`AWS S3 Partner JSON → Bronze → Silver ODS → Gold Star Schema Marts`).
 
 > **Confidentiality Notice:** All schemas, table names, partner payloads, metrics, and records in this repository are **100% synthetic mock data** created strictly to demonstrate engineering architecture and validation logic. No proprietary employer data, schemas, job IDs, or credentials are included.
@@ -24,6 +28,10 @@ flowchart LR
 | **01** | [`projects/01_source_to_silver_recon`](projects/01_source_to_silver_recon/) | RDBMS → Silver ODS | 15 standardized metadata-driven test cases: full/incremental counts, CDC parity, watermark boundary segregation (pre/post/null), schema drift, duplicate PKs, idempotent rerun safety, composite MD5 hashing & exact `Decimal` sums, plus HTML/JSON QA gate scorecard |
 | **02** | [`projects/02_partner_s3_json_validator`](projects/02_partner_s3_json_validator/) | S3 JSON → Bronze / BRE | Parallel `ThreadPoolExecutor` validator: nested JSON flattening across 7 analytics views, mandatory-field enforcement, schema/type mismatch checks, null nested attribute detection & credit-rule pre-BRE quarantine gate |
 | **03** | [`projects/03_gold_star_schema_scd2_qa`](projects/03_gold_star_schema_scd2_qa/) | Silver → Gold Marts | Star Schema QA: fact-grain uniqueness, orphan foreign keys, 1:1 active grain, SCD Type 2 overlapping date interval detection (`LEAD()`), exact `DECIMAL(18,2)` arithmetic (zero IEEE-754 drift), composite MD5 parity & UAT-vs-Prod checks |
+
+## Sample Generated 15-Case QA Gate Report (Project 01)
+
+![Sample Source-to-Silver 15-Case QA Gate Report](docs/sample_qa_gate_report.png)
 
 ## Quickstart (Run All 3 Suites Locally)
 
@@ -70,4 +78,4 @@ lakehouse-s2t-reconciliation-engine/
 - **CI-Verified:** GitHub Actions runs all `pytest` suites automatically on every push and PR.
 
 ---
-*Built by **Ojas Mahalle** — Senior Data QA & ETL Automation Engineer*
+*Built by **Ojas Mahalle** — Data QA & ETL Automation Engineer*
