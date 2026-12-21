@@ -1,0 +1,8 @@
+{
+  "mart_name": "gold_loan_mart.fact_loan_snapshot",
+  "fact_grain": ["loan_key", "snapshot_date"],
+  "dim_pk": "loan_key",
+  "fk_col": "customer_sk",
+  "monetary_cols": ["disbursement_amt", "fee_amt", "balance_amt"],
+  "decimal_places": 2
+}
