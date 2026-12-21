@@ -1,0 +1,6 @@
+pytest>=8.0.0
+# Optional production / Databricks dependencies:
+# pyspark>=3.5.0
+# pandas>=2.2.0
+# openpyxl>=3.1.2
+# PyYAML>=6.0.1
