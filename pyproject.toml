@@ -1,0 +1,13 @@
+[project]
+name = "lakehouse-s2t-reconciliation-engine"
+version = "1.0.0"
+description = "Sanitized, metadata-driven Lakehouse QA & reconciliation proof-of-work monorepo (3 sub-projects)."
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = [
+    "projects/01_source_to_silver_recon/tests",
+    "projects/02_partner_s3_json_validator/tests",
+    "projects/03_gold_star_schema_scd2_qa/tests",
+]
+addopts = "-v --tb=short"
